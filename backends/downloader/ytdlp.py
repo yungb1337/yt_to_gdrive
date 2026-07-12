@@ -99,20 +99,35 @@ class YtDlpDownloader(DownloaderInterface):
         
         progress_hook = TqdmProgressHook()
         
-        if config.highest_res:
-            format_str = 'bestvideo+bestaudio/best'
+        if config.audio_only:
+            ydl_opts = {
+                'format': 'bestaudio/best',
+                'outtmpl': output_template,
+                'quiet': True,
+                'no_warnings': True,
+                'progress_hooks': [progress_hook],
+                'noprogress': True,
+                'postprocessors': [{
+                    'key': 'FFmpegExtractAudio',
+                    'preferredcodec': 'mp3',
+                    'preferredquality': '320',
+                }],
+            }
         else:
-            format_str = 'bestvideo[height<=1080]+bestaudio/best[height<=1080]/best'
-            
-        ydl_opts = {
-            'format': format_str,
-            'outtmpl': output_template,
-            'merge_output_format': 'mp4',
-            'quiet': True,
-            'no_warnings': True,
-            'progress_hooks': [progress_hook],
-            'noprogress': True,
-        }
+            if config.highest_res:
+                format_str = 'bestvideo+bestaudio/best'
+            else:
+                format_str = 'bestvideo[height<=1080]+bestaudio/best[height<=1080]/best'
+                
+            ydl_opts = {
+                'format': format_str,
+                'outtmpl': output_template,
+                'merge_output_format': 'mp4',
+                'quiet': True,
+                'no_warnings': True,
+                'progress_hooks': [progress_hook],
+                'noprogress': True,
+            }
         
         if config.cookies_from_browser:
             ydl_opts['cookiesfrombrowser'] = (config.cookies_from_browser,)

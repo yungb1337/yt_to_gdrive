@@ -18,6 +18,7 @@ class Config:
         self.max_downloads = int(os.getenv("MAX_CONCURRENT_DOWNLOADS", "1"))
         self.delete_local = os.getenv("DELETE_LOCAL_AFTER_UPLOAD", "true").lower() == "true"
         self.highest_res = os.getenv("DOWNLOAD_HIGHEST_RES", "false").lower() in ("true", "yes", "1")
+        self.audio_only = os.getenv("DOWNLOAD_AUDIO_ONLY", "false").lower() in ("true", "yes", "1")
         self.parent_drive_folder_id = os.getenv("PARENT_DRIVE_FOLDER_ID", "").strip()
         
         
