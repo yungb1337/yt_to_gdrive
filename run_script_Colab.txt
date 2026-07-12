@@ -1,0 +1,16 @@
+!unzip -o yt_to_gdrive.zip -d /content/
+!pip install -r /content/yt_to_gdrive/requirements.txt
+
+
+
+
+%%writefile /content/yt_to_gdrive/.env
+
+
+
+from google.colab import auth
+auth.authenticate_user()
+import os
+os.chdir('/content/yt_to_gdrive')
+# Run with cookies!
+!python main.py --cookies cookies.txt
