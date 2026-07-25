@@ -4,4 +4,3 @@ google-auth-oauthlib>=1.1.0
 yt-dlp>=2023.11.16
 tqdm>=4.66.1
 python-dotenv>=1.0.0
-dotenv

@@ -1,5 +1,8 @@
 from abc import ABC, abstractmethod
+from pathlib import Path
 from typing import List, Optional, Tuple
+
+from core.models import VideoMetadata, StorageFile
 
 class DownloaderInterface(ABC):
     """Abstract base class for any Downloader backend."""

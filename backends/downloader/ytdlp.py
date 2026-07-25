@@ -1,6 +1,6 @@
 import os
 import yt_dlp
-from typing import List, Optional
+from typing import List, Optional, Tuple
 from pathlib import Path
 from tqdm import tqdm
 
